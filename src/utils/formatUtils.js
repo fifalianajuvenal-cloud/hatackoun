@@ -7,7 +7,7 @@ export const formatAIResponse = (rawText) => {
     // Remplacer les listes avec * par des puces plus lisibles
     .replace(/^\*\s*(.*$)/gm, '• $1')
     // Remplacer les tirets de liste par des puces
-    .replace(/^\-\s*(.*$)/gm, '• $1')
+    .replace(/^-\s*(.*$)/gm, '• $1')
     // Remplacer les titres en majuscules suivis de deux points
     .replace(/^(.*)[:：]\s*$/gm, '\n**$1:**\n')
     // Nettoyer les séparateurs de ligne multiples
@@ -26,7 +26,7 @@ export const formatStructuredResponse = (rawText) => {
   let formatted = rawText
     .replace(/^(.*)[:：]\s*$/gm, '\n**$1:**\n')
     // Remplacer les listes avec * ou -
-    .replace(/^\s*[*\-]\s*(.*$)/gm, '• $1')
+    .replace(/^\s*[*-]\s*(.*$)/gm, '• $1')
     // Nettoyer les espaces en trop
     .trim();
 

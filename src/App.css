@@ -1,100 +1,207 @@
-
-/* App.css */
-
-/* Define some colors for the animation */
 :root {
-  --color-1: #FF6B6B; /* Reddish */
-  --color-2: #4ECDC4; /* Teal */
-  --color-3: #45B7D1; /* Blue */
+  --background-dark: #0a0a0a;
+  --primary-blue: #00e5ff; /* A vibrant cyan/blue */
+  --text-light: #f0f0f0;
+  --text-secondary: #a0a0a0;
+  --border-color: #333;
+  --card-background: #1a1a1a;
+  --accent-green: #00ff8a;
+  --accent-yellow: #fff000;
+  --shadow-color: rgba(0, 229, 255, 0.1);
+  --shadow-color-hover: rgba(0, 229, 255, 0.25);
+
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: var(--text-light);
+  background-color: var(--background-dark);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1 {
-  font-family: 'monospace', sans-serif; /* A monospace font is good for typing effect */
-  display: inline-block; /* Essential for width animation */
-  white-space: nowrap; /* Prevent text from wrapping */
-  overflow: hidden; /* Hide overflowing text during typing effect */
-  border-right: .15em solid orange; /* Typing cursor effect */
-  animation:
-    typing-color-change 3s steps(40, end) infinite,
-    blink-caret .75s step-end infinite;
-  max-width: 100%; /* Ensure it doesn't overflow its parent initially */
-}
-
-/* Keyframes for the typing and color change animation */
-@keyframes typing-color-change {
-  0% {
-    width: 0;
-    color: var(--color-1);
-  }
-  33% {
-    width: 100%; /* "Type" the text */
-    color: var(--color-1);
-  }
-  34% {
-    width: 100%; /* Keep text visible briefly */
-    color: var(--color-2);
-  }
-  66% {
-    width: 100%;
-    color: var(--color-2);
-  }
-  67% {
-    width: 100%;
-    color: var(--color-3);
-  }
-  100% {
-    width: 100%;
-    color: var(--color-3);
-  }
-}
-
-/* Keyframes for the blinking caret */
-@keyframes blink-caret {
-  from, to { border-color: transparent }
-  50% { border-color: orange; }
-}
-
-/* Basic styling for demonstration if not already present */
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-  background-color: #242424; /* Dark background for contrast */
-  color: white;
+    margin: 0;
+    display: flex;
+    place-items: center;
+    min-width: 320px;
+    min-height: 100vh;
 }
 
-#root {
-  max-width: 1280px;
+
+.container {
+  max-width: 1200px;
   margin: 0 auto;
   padding: 2rem;
+}
+
+.header {
   text-align: center;
+  margin-bottom: 4rem;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.header h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: var(--primary-blue);
+  text-shadow: 0 0 15px var(--shadow-color);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.header p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
 }
 
 .card {
-  padding: 2em;
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 4px 20px var(--shadow-color);
 }
 
-.read-the-docs {
-  color: #888;
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 30px var(--shadow-color-hover);
+  border-color: var(--primary-blue);
+}
+
+.card h2 {
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+  color: var(--primary-blue);
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.tabs button {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.8rem 1.8rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.tabs button:hover {
+    background-color: var(--card-background);
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+}
+
+.tabs button.active {
+  color: #000;
+  background-color: var(--primary-blue);
+  border-color: var(--primary-blue);
+}
+
+.quiz-container {
+  background-color: var(--card-background);
+  border: 2px solid; /* Will be replaced with a gradient or multiple colors */
+  border-image: linear-gradient(to right, #00e5ff, #00ff8a, #fff000) 1; /* Example gradient */
+  border-radius: 12px;
+  padding: 2.5rem;
+  margin-top: 3rem;
+  box-shadow: 0 6px 25px rgba(0, 229, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.quiz-container h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  background: linear-gradient(to right, var(--primary-blue), var(--accent-green), var(--accent-yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.quiz-container button {
+  background-color: var(--primary-blue);
+  color: var(--background-dark);
+  border: 1px solid var(--primary-blue);
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+  align-self: center; /* Center buttons within the flex container */
+}
+
+.quiz-container button:hover {
+  background-color: var(--background-dark);
+  color: var(--primary-blue);
+  border-color: var(--accent-green); /* Example of a different hover border color */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 229, 255, 0.4);
+}
+
+/* Container Styles */
+.teacher-container,
+.adaptive-learning-container,
+.critical-thinking-container,
+.detector-container,
+.analyzer-container {
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  background-color: var(--card-background);
+  box-shadow: 0 4px 20px var(--shadow-color);
+}
+
+/* Quiz Title Gradient */
+.quiz-title {
+  background: linear-gradient(to right, var(--primary-blue), var(--accent-green), var(--accent-yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Button Hover Border */
+.tabs button:hover,
+.quiz-container button:hover,
+.btn-primary:hover {
+  border-color: var(--accent-green);
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: var(--background-dark);
+    border: 1px solid var(--primary-blue);
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
 }

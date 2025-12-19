@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { generateContent } from '../api/geminiService';
 import { formatAIResponse } from '../utils/formatUtils';
 

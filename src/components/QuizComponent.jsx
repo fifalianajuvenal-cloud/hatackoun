@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { generateMediaLiteracyQuiz } from '../api/geminiService';
-import { formatAIResponse } from '../utils/formatUtils';
 
 const QuizComponent = () => {
   const [topic, setTopic] = useState('');
@@ -144,7 +143,7 @@ const QuizComponent = () => {
     const score = calculateScore();
     return (
       <div className="quiz-container">
-        <h2>Résultats du Quiz</h2>
+        <h2 className="quiz-title">Résultats du Quiz</h2>
         <div className="result success">
           <h3>Votre score: {score}/{quiz.length}</h3>
           <p>{score === quiz.length ? 'Excellent travail!' : score >= quiz.length/2 ? 'Bon travail!' : 'Continuez à pratiquer!'}</p>
@@ -175,7 +174,7 @@ const QuizComponent = () => {
 
   return (
     <div className="quiz-container">
-      <h2>Quiz Intelligents sur la Littératie Médiatique</h2>
+      <h2 className="quiz-title">Quiz Intelligents sur la Littératie Médiatique</h2>
       
       {!quiz ? (
         <div>

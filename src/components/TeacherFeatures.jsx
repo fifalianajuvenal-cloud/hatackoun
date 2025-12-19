@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 const TeacherFeatures = () => {
   const [activeTab, setActiveTab] = useState('dashboard');
-  const [students, setStudents] = useState([
+  const [students] = useState([
     { id: 1, name: "Élève 1", progress: 75, lastActivity: "2023-06-15" },
     { id: 2, name: "Élève 2", progress: 45, lastActivity: "2023-06-14" },
     { id: 3, name: "Élève 3", progress: 90, lastActivity: "2023-06-16" },

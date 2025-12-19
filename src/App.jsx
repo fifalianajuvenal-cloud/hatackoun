@@ -56,11 +56,31 @@ function App() {
 
       <main className="app-main">
         {activeTab === 'quiz' && <QuizComponent />}
-        {activeTab === 'analyzer' && <SourceAnalyzer />}
-        {activeTab === 'detector' && <MisinformationDetector />}
-        {activeTab === 'critical' && <CriticalThinkingModule />}
-        {activeTab === 'learning' && <AdaptiveLearningPath />}
-        {activeTab === 'teacher' && <TeacherFeatures />}
+        {activeTab === 'analyzer' && (
+          <div className="analyzer-container">
+            <SourceAnalyzer />
+          </div>
+        )}
+        {activeTab === 'detector' && (
+          <div className="detector-container">
+            <MisinformationDetector />
+          </div>
+        )}
+        {activeTab === 'critical' && (
+          <div className="critical-thinking-container">
+            <CriticalThinkingModule />
+          </div>
+        )}
+        {activeTab === 'learning' && (
+          <div className="adaptive-learning-container">
+            <AdaptiveLearningPath />
+          </div>
+        )}
+        {activeTab === 'teacher' && (
+          <div className="teacher-container">
+            <TeacherFeatures />
+          </div>
+        )}
       </main>
     </div>
   );

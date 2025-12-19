@@ -19,7 +19,7 @@ const cleanAIResponse = (text) => {
     // Remplacer les listes avec * par des puces plus simples
     .replace(/^\*\s*(.*$)/gm, '• $1')
     // Remplacer les tirets de liste par des puces
-    .replace(/^\-\s*(.*$)/gm, '• $1')
+    .replace(/^-\s*(.*$)/gm, '• $1')
     // Nettoyer les séparateurs
     .replace(/^-{3,}$/gm, '')
     // Nettoyer les espaces en trop

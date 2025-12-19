@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { generateContent } from '../api/geminiService';
-import { formatAIResponse } from '../utils/formatUtils';
 
 const AdaptiveLearningPath = () => {
   const [learningPaths, setLearningPaths] = useState([]);
@@ -11,6 +10,46 @@ const AdaptiveLearningPath = () => {
 
   // Pré-générer quelques parcours d'apprentissage
   useEffect(() => {
+    const generateLearningPath = async (title) => {
+      setLoading(true);
+      try {
+        const prompt = `Crée un parcours d'apprentissage adaptatif sur "${title}". Inclus: 1) Description du parcours, 2) Objectifs d'apprentissage, 3) 5 modules/activités avec ordre de progression, 4) Critères d'évaluation, 5) Recommandations personnalisées basées sur le niveau de l'utilisateur (${userLevel}). Format JSON structuré.`;
+        
+        await generateContent(prompt);
+        
+        // Pour cet exemple, nous allons créer un format plus structuré
+        // En réalité, nous devrions parser la réponse de l'IA pour obtenir des données structurées
+        
+        const path = {
+          id: Date.now() + Math.random(),
+          title: title,
+          description: `Un parcours complet sur ${title.toLowerCase()} adapté à votre niveau (${userLevel}).`,
+          objectives: [
+            "Comprendre les concepts fondamentaux",
+            "Appliquer les techniques apprises",
+            "Évaluer ses propres compétences",
+            "Identifier les sources fiables"
+          ],
+          modules: [
+            { id: 1, title: "Introduction", duration: "15 min", type: "lecture" },
+            { id: 2, title: "Concepts clés", duration: "20 min", type: "vidéo" },
+            { id: 3, title: "Application pratique", duration: "25 min", type: "activité interactive" },
+            { id: 4, title: "Évaluation", duration: "15 min", type: "quiz" },
+            { id: 5, title: "Synthèse", duration: "10 min", type: "réflexion" }
+          ],
+          level: userLevel,
+          progress: 0
+        };
+        
+        return path;
+      } catch (error) {
+        console.error('Erreur lors de la génération du parcours:', error);
+        return null;
+      } finally {
+        setLoading(false);
+      }
+    };
+
     const initializePaths = async () => {
       const pathTitles = [
         "Initiation à la Littératie Numérique",
@@ -30,47 +69,7 @@ const AdaptiveLearningPath = () => {
     };
     
     initializePaths();
-  }, []);
-
-  const generateLearningPath = async (title) => {
-    setLoading(true);
-    try {
-      const prompt = `Crée un parcours d'apprentissage adaptatif sur "${title}". Inclus: 1) Description du parcours, 2) Objectifs d'apprentissage, 3) 5 modules/activités avec ordre de progression, 4) Critères d'évaluation, 5) Recommandations personnalisées basées sur le niveau de l'utilisateur (${userLevel}). Format JSON structuré.`;
-      
-      const content = await generateContent(prompt);
-      
-      // Pour cet exemple, nous allons créer un format plus structuré
-      // En réalité, nous devrions parser la réponse de l'IA pour obtenir des données structurées
-      
-      const path = {
-        id: Date.now() + Math.random(),
-        title: title,
-        description: `Un parcours complet sur ${title.toLowerCase()} adapté à votre niveau (${userLevel}).`,
-        objectives: [
-          "Comprendre les concepts fondamentaux",
-          "Appliquer les techniques apprises",
-          "Évaluer ses propres compétences",
-          "Identifier les sources fiables"
-        ],
-        modules: [
-          { id: 1, title: "Introduction", duration: "15 min", type: "lecture" },
-          { id: 2, title: "Concepts clés", duration: "20 min", type: "vidéo" },
-          { id: 3, title: "Application pratique", duration: "25 min", type: "activité interactive" },
-          { id: 4, title: "Évaluation", duration: "15 min", type: "quiz" },
-          { id: 5, title: "Synthèse", duration: "10 min", type: "réflexion" }
-        ],
-        level: userLevel,
-        progress: 0
-      };
-      
-      return path;
-    } catch (error) {
-      console.error('Erreur lors de la génération du parcours:', error);
-      return null;
-    } finally {
-      setLoading(false);
-    }
-  };
+  }, [userLevel]);
 
   const startPath = (path) => {
     setSelectedPath({ ...path, currentModule: 0, userProgress: 0 });
