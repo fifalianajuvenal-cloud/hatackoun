@@ -59,13 +59,22 @@ body {
 }
 
 .app-main {
-  max-width: 1000px;
+  max-width: 800px;
   margin: 0 auto;
-  background: white;
+  /* padding: clamp(20px, 5vw, 40px); */
+  background: transparent;
   border-radius: 15px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.2);
   overflow: hidden;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(50px);
+}
+
+.title-box {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #2c3e50;
+  text-align: center;
 }
 
 .quiz-container, .analyzer-container, .detector-container {
@@ -164,14 +173,19 @@ body {
 }
 
 .source-input, .misinfo-input {
+  display: flex;
+  justify-content: center;
+  align-items: center;  
   width: 100%;
   padding: 15px;
-  border: 2px solid #ddd;
+  border: none;
   border-radius: 8px;
   font-size: 1rem;
-  margin-bottom: 15px;
-  resize: vertical;
+  margin: 15px;
+  resize: none;
   min-height: 100px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.3);
 }
 
 .analysis-result {
@@ -189,11 +203,11 @@ body {
   
   .app-header h1 {
     font-size: 2rem;
+    display: none; /* Hide h1 on small screens */
   }
   
   .tabs {
-    flex-direction: column;
-    align-items: center;
+    display: none;
   }
   
   .app-main {

@@ -36,7 +36,7 @@ const MisinformationDetector = () => {
 
   return (
     <div className="detector-container">
-      <h2>Détecteur de Désinformation</h2>
+      <h2 className='title-box'>Détecteur de Désinformation</h2>
       <p>Analysez un texte pour identifier d'éventuels éléments de désinformation.</p>
       
       <textarea

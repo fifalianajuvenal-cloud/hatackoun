@@ -144,7 +144,7 @@ const QuizComponent = () => {
     const score = calculateScore();
     return (
       <div className="quiz-container">
-        <h2>Résultats du Quiz</h2>
+        <h2 className='title-box'>Résultats du Quiz</h2>
         <div className="result success">
           <h3>Votre score: {score}/{quiz.length}</h3>
           <p>{score === quiz.length ? 'Excellent travail!' : score >= quiz.length/2 ? 'Bon travail!' : 'Continuez à pratiquer!'}</p>
@@ -175,7 +175,7 @@ const QuizComponent = () => {
 
   return (
     <div className="quiz-container">
-      <h2>Quiz Intelligents sur la Littératie Médiatique</h2>
+      <h2 className='title-box'>Quiz Intelligents sur la Littératie Médiatique</h2>
       
       {!quiz ? (
         <div>

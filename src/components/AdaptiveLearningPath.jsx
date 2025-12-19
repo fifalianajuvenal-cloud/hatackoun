@@ -112,7 +112,7 @@ const AdaptiveLearningPath = () => {
 
   return (
     <div className="adaptive-learning-container" style={{ padding: '20px' }}>
-      <h2>Parcours d'Apprentissage Adaptatif</h2>
+      <h2 className='title-box'>Parcours d'Apprentissage Adaptatif</h2>
       <p>Nos parcours s'adaptent à votre niveau et à vos progrès pour une expérience d'apprentissage optimale.</p>
       
       <div style={{ marginBottom: '20px' }}>

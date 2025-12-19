@@ -83,7 +83,7 @@ const CriticalThinkingModule = () => {
 
   return (
     <div className="critical-thinking-container" style={{ padding: '20px' }}>
-      <h2>Modules de Formation à l'Esprit Critique</h2>
+      <h2 className='title-box'>Modules de Formation à l'Esprit Critique</h2>
       <p>Développez vos compétences en pensée critique pour mieux analyser l'information.</p>
       
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px', marginBottom: '30px' }}>
@@ -129,7 +129,7 @@ const CriticalThinkingModule = () => {
           backgroundColor: '#f8f9ff',
           marginTop: '20px'
         }}>
-          <h2>{selectedModule.title}</h2>
+          <h2 className='title-box'>{selectedModule.title}</h2>
           <div style={{ whiteSpace: 'pre-wrap', lineHeight: '1.8' }}>
             {selectedModule.content}
           </div>
