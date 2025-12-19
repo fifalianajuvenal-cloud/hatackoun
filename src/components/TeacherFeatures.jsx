@@ -33,7 +33,7 @@ const TeacherFeatures = () => {
 
   return (
     <div className="teacher-container" style={{ padding: '20px' }}>
-      <h2>Espace Enseignant</h2>
+      <h2 className='title-box'>Espace Enseignant</h2>
       <p>Outils pour suivre les progrès des élèves et gérer les activités d'apprentissage.</p>
       
       <nav className="teacher-tabs" style={{ display: 'flex', marginBottom: '20px' }}>

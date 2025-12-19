@@ -36,8 +36,8 @@ const SourceAnalyzer = () => {
 
   return (
     <div className="analyzer-container">
-      <h2>Analyseur de Crédibilité des Sources</h2>
-      <p>Collez un article, une citation ou une information que vous souhaitez évaluer pour sa crédibilité.</p>
+      <h2 className='title-box'>Analyseur de Crédibilité des Sources</h2>
+      <p className='para'>Collez un article, une citation ou une information que vous souhaitez évaluer pour sa crédibilité.</p>
       
       <textarea
         value={sourceText}
