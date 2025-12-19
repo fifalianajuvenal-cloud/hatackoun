@@ -1,206 +1,100 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+/* App.css */
+
+/* Define some colors for the animation */
+:root {
+  --color-1: #FF6B6B; /* Reddish */
+  --color-2: #4ECDC4; /* Teal */
+  --color-3: #45B7D1; /* Blue */
 }
 
+h1 {
+  font-family: 'monospace', sans-serif; /* A monospace font is good for typing effect */
+  display: inline-block; /* Essential for width animation */
+  white-space: nowrap; /* Prevent text from wrapping */
+  overflow: hidden; /* Hide overflowing text during typing effect */
+  border-right: .15em solid orange; /* Typing cursor effect */
+  animation:
+    typing-color-change 3s steps(40, end) infinite,
+    blink-caret .75s step-end infinite;
+  max-width: 100%; /* Ensure it doesn't overflow its parent initially */
+}
+
+/* Keyframes for the typing and color change animation */
+@keyframes typing-color-change {
+  0% {
+    width: 0;
+    color: var(--color-1);
+  }
+  33% {
+    width: 100%; /* "Type" the text */
+    color: var(--color-1);
+  }
+  34% {
+    width: 100%; /* Keep text visible briefly */
+    color: var(--color-2);
+  }
+  66% {
+    width: 100%;
+    color: var(--color-2);
+  }
+  67% {
+    width: 100%;
+    color: var(--color-3);
+  }
+  100% {
+    width: 100%;
+    color: var(--color-3);
+  }
+}
+
+/* Keyframes for the blinking caret */
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: orange; }
+}
+
+/* Basic styling for demonstration if not already present */
 body {
-  background-color: #f5f7fa;
-  color: #333;
-  line-height: 1.6;
-}
-
-.App {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  padding: 20px;
-}
-
-.app-header {
-  text-align: center;
-  margin-bottom: 30px;
-  color: white;
-}
-
-.app-header h1 {
-  font-size: 2.5rem;
-  margin-bottom: 20px;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-}
-
-.tabs {
+  margin: 0;
   display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.tabs button {
-  padding: 12px 24px;
-  border: none;
-  border-radius: 25px;
-  background: rgba(255, 255, 255, 0.2);
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #242424; /* Dark background for contrast */
   color: white;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-weight: 500;
-  backdrop-filter: blur(10px);
 }
 
-.tabs button:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: translateY(-2px);
-}
-
-.tabs button.active {
-  background: rgba(255, 255, 255, 0.3);
-  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-}
-
-.app-main {
-  max-width: 1000px;
+#root {
+  max-width: 1280px;
   margin: 0 auto;
-  background: white;
-  border-radius: 15px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-  overflow: hidden;
-  backdrop-filter: blur(10px);
-}
-
-.quiz-container, .analyzer-container, .detector-container {
-  padding: 30px;
-}
-
-.question-card {
-  background: #f8f9ff;
-  border-radius: 12px;
-  padding: 25px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-}
-
-.question-text {
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin-bottom: 15px;
-  color: #2c3e50;
-}
-
-.option {
-  display: block;
-  width: 100%;
-  padding: 12px 15px;
-  margin: 8px 0;
-  border: 2px solid #e1e5eb;
-  border-radius: 8px;
-  background: white;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.option:hover {
-  border-color: #667eea;
-  background: #f8f9ff;
-}
-
-.option.selected {
-  border-color: #667eea;
-  background: #edf2ff;
-}
-
-.option.correct {
-  border-color: #28a745;
-  background: #f0fff4;
-}
-
-.option.incorrect {
-  border-color: #dc3545;
-  background: #ffecec;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
-  border: none;
-  padding: 12px 25px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 1rem;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  display: inline-block;
-  margin-top: 15px;
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-}
-
-.result {
-  margin-top: 20px;
-  padding: 15px;
-  border-radius: 8px;
+  padding: 2rem;
   text-align: center;
 }
 
-.result.success {
-  background: #d4edda;
-  color: #155724;
-  border: 1px solid #c3e6cb;
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
 }
 
-.result.error {
-  background: #f8d7da;
-  color: #721c24;
-  border: 1px solid #f5c6cb;
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
 }
 
-.result.loading {
-  background: #d1ecf1;
-  color: #0c5460;
-  border: 1px solid #bee5eb;
+.card {
+  padding: 2em;
 }
 
-.source-input, .misinfo-input {
-  width: 100%;
-  padding: 15px;
-  border: 2px solid #ddd;
-  border-radius: 8px;
-  font-size: 1rem;
-  margin-bottom: 15px;
-  resize: vertical;
-  min-height: 100px;
-}
-
-.analysis-result {
-  margin-top: 20px;
-  padding: 20px;
-  background: #f8f9ff;
-  border-radius: 8px;
-  border-left: 4px solid #667eea;
-}
-
-@media (max-width: 768px) {
-  .App {
-    padding: 10px;
-  }
-  
-  .app-header h1 {
-    font-size: 2rem;
-  }
-  
-  .tabs {
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .app-main {
-    margin: 10px 0;
-  }
-  
-  .quiz-container, .analyzer-container, .detector-container {
-    padding: 20px;
-  }
+.read-the-docs {
+  color: #888;
 }
