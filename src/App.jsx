@@ -31,18 +31,18 @@ function App() {
       >
         Quiz Intelligents
       </button>
-      <button
+      {/* <button
         className={activeTab === 'analyzer' ? 'active' : ''}
         onClick={() => handleTabClick('analyzer')}
       >
         Analyseur de Source
-      </button>
-      <button
+      </button> */}
+      {/* <button
         className={activeTab === 'detector' ? 'active' : ''}
         onClick={() => handleTabClick('detector')}
       >
         Détecteur de Désinformation
-      </button>
+      </button> */}
       <button
         className={activeTab === 'critical' ? 'active' : ''}
         onClick={() => handleTabClick('critical')}
@@ -55,12 +55,12 @@ function App() {
       >
         Parcours Adaptatif
       </button>
-      <button
+      {/* <button
         className={activeTab === 'teacher' ? 'active' : ''}
         onClick={() => handleTabClick('teacher')}
       >
         Espace Enseignant
-      </button>
+      </button> */}
     </nav>
   );
 
@@ -78,7 +78,7 @@ function App() {
               ☰
             </button>
 
-            <h1 className='logo'>MDI</h1>
+            <h1 className='logo'>L M I</h1>
           <nav className="tabs">
             <button
               className={activeTab === 'quiz' ? 'active' : ''}
@@ -86,7 +86,7 @@ function App() {
             >
               Quiz Intelligents
             </button>
-            <button
+            {/* <button
               className={activeTab === 'analyzer' ? 'active' : ''}
               onClick={() => setActiveTab('analyzer')}
             >
@@ -97,7 +97,7 @@ function App() {
               onClick={() => setActiveTab('detector')}
             >
               Détecteur de Désinformation
-            </button>
+            </button> */}
             <button
               className={activeTab === 'critical' ? 'active' : ''}
               onClick={() => setActiveTab('critical')}
@@ -110,12 +110,12 @@ function App() {
             >
               Parcours Adaptatif
             </button>
-            <button
+            {/* <button
               className={activeTab === 'teacher' ? 'active' : ''}
               onClick={() => setActiveTab('teacher')}
             >
               Espace Enseignant
-            </button>
+            </button> */}
           </nav>
         </header>
 

@@ -113,14 +113,15 @@ const AdaptiveLearningPath = () => {
   return (
     <div className="adaptive-learning-container" style={{ padding: '20px' }}>
       <h2 className='title-box'>Parcours d'Apprentissage Adaptatif</h2>
-      <p>Nos parcours s'adaptent à votre niveau et à vos progrès pour une expérience d'apprentissage optimale.</p>
+      <p className='para'>Nos parcours s'adaptent à votre niveau et à vos progrès pour une expérience d'apprentissage optimale.</p>
       
       <div style={{ marginBottom: '20px' }}>
-        <label style={{ marginRight: '10px' }}>Votre niveau :</label>
+        <label style={{ marginRight: '10px', color: 'white'}}>Votre niveau :</label>
         <select 
           value={userLevel} 
           onChange={(e) => setUserLevel(e.target.value)}
           style={{ padding: '8px', borderRadius: '4px', border: '1px solid #ddd' }}
+          className='select-level'
         >
           <option value="beginner">Débutant</option>
           <option value="intermediate">Intermédiaire</option>
@@ -136,7 +137,7 @@ const AdaptiveLearningPath = () => {
       
       {!selectedPath ? (
         <div>
-          <h3>Choisissez un parcours :</h3>
+          <h3 className='title-box'>Choisissez un parcours :</h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
             {learningPaths.map(path => (
               <div 

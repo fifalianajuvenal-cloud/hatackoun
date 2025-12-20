@@ -34,7 +34,7 @@ const TeacherFeatures = () => {
   return (
     <div className="teacher-container" style={{ padding: '20px' }}>
       <h2 className='title-box'>Espace Enseignant</h2>
-      <p>Outils pour suivre les progrès des élèves et gérer les activités d'apprentissage.</p>
+      <p className='para'>Outils pour suivre les progrès des élèves et gérer les activités d'apprentissage.</p>
       
       <nav className="teacher-tabs" style={{ display: 'flex', marginBottom: '20px' }}>
         <button 
@@ -43,7 +43,8 @@ const TeacherFeatures = () => {
             marginRight: '5px',
             border: activeTab === 'dashboard' ? '2px solid #3498db' : '1px solid #ddd',
             backgroundColor: activeTab === 'dashboard' ? '#edf2ff' : 'white',
-            cursor: 'pointer'
+            cursor: 'pointer',
+            borderRadius: '4px'
           }}
           onClick={() => setActiveTab('dashboard')}
         >
@@ -55,7 +56,8 @@ const TeacherFeatures = () => {
             marginRight: '5px',
             border: activeTab === 'students' ? '2px solid #3498db' : '1px solid #ddd',
             backgroundColor: activeTab === 'students' ? '#edf2ff' : 'white',
-            cursor: 'pointer'
+            cursor: 'pointer',
+            borderRadius: '4px'
           }}
           onClick={() => setActiveTab('students')}
         >
@@ -66,7 +68,8 @@ const TeacherFeatures = () => {
             padding: '10px 20px',
             border: activeTab === 'quizzes' ? '2px solid #3498db' : '1px solid #ddd',
             backgroundColor: activeTab === 'quizzes' ? '#edf2ff' : 'white',
-            cursor: 'pointer'
+            cursor: 'pointer',
+            borderRadius: '4px'
           }}
           onClick={() => setActiveTab('quizzes')}
         >
@@ -124,8 +127,8 @@ const TeacherFeatures = () => {
           </div>
           
           <div>
-            <h3>Dernières activités</h3>
-            <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '10px' }}>
+            <h3 className='title-box'>Dernières activités</h3>
+            <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '10px' }} className='para'>
               <thead>
                 <tr style={{ borderBottom: '2px solid #ddd' }}>
                   <th style={{ textAlign: 'left', padding: '10px' }}>Élève</th>
@@ -150,7 +153,7 @@ const TeacherFeatures = () => {
       {activeTab === 'students' && (
         <div className="students-content">
           <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse' }} className='para'>
               <thead>
                 <tr style={{ borderBottom: '2px solid #ddd' }}>
                   <th style={{ textAlign: 'left', padding: '10px' }}>Nom</th>
@@ -219,7 +222,7 @@ const TeacherFeatures = () => {
       {activeTab === 'quizzes' && (
         <div className="quizzes-content">
           <div style={{ marginBottom: '30px' }}>
-            <h3>Créer un nouveau quiz</h3>
+            <h3 className='title-box'>Créer un nouveau quiz</h3>
             <div style={{ display: 'flex', gap: '10px', marginBottom: '10px' }}>
               <input
                 type="text"
@@ -251,7 +254,7 @@ const TeacherFeatures = () => {
             </div>
           </div>
           
-          <h3>Quiz existants</h3>
+          <h3 className='title-box'>Quiz existants</h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>
             {quizzes.map(quiz => (
               <div key={quiz.id} style={{

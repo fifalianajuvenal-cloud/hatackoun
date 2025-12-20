@@ -147,11 +147,11 @@ const QuizComponent = () => {
         <h2 className='title-box'>Résultats du Quiz</h2>
         <div className="result success">
           <h3>Votre score: {score}/{quiz.length}</h3>
-          <p>{score === quiz.length ? 'Excellent travail!' : score >= quiz.length/2 ? 'Bon travail!' : 'Continuez à pratiquer!'}</p>
+          <p className='para' style={{color: 'black'}}>{score === quiz.length ? 'Excellent travail!' : score >= quiz.length/2 ? 'Bon travail!' : 'Continuez à pratiquer!'}</p>
         </div>
         
         <div className="review-section">
-          <h3>Révision des réponses:</h3>
+          <h3 className='title-box'>Révision des réponses:</h3>
           {quiz.map((question, index) => {
             const userAnswer = selectedAnswers[question.id];
             const isCorrect = userAnswer === question.correctAnswer;
@@ -184,7 +184,7 @@ const QuizComponent = () => {
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             placeholder="Entrez un sujet pour le quiz (ex: réseaux sociaux, sources d'information, biais médiatiques...)"
-            className="source-input"
+            className="source-input text-input"
           />
           <button className="btn-primary" onClick={handleGenerateQuiz} disabled={loading}>
             {loading ? 'Génération en cours...' : 'Générer le Quiz'}

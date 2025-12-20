@@ -37,13 +37,13 @@ const MisinformationDetector = () => {
   return (
     <div className="detector-container">
       <h2 className='title-box'>Détecteur de Désinformation</h2>
-      <p>Analysez un texte pour identifier d'éventuels éléments de désinformation.</p>
+      <p className='para'>Analysez un texte pour identifier d'éventuels éléments de désinformation.</p>
       
       <textarea
         value={textToAnalyze}
         onChange={(e) => setTextToAnalyze(e.target.value)}
         placeholder="Collez ici le texte à analyser pour la désinformation..."
-        className="misinfo-input"
+        className="misinfo-input text-input"
       />
       
       <button className="btn-primary" onClick={handleDetect} disabled={loading}>

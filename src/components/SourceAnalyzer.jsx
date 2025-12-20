@@ -43,7 +43,7 @@ const SourceAnalyzer = () => {
         value={sourceText}
         onChange={(e) => setSourceText(e.target.value)}
         placeholder="Collez ici l'article, la citation ou l'information à analyser..."
-        className="source-input"
+        className="source-input text-input"
       />
       
       <button className="btn-primary" onClick={handleAnalyze} disabled={loading}>
@@ -55,7 +55,7 @@ const SourceAnalyzer = () => {
       {analysis && (
         <div className="analysis-result">
           <h3>Résultats de l'analyse:</h3>
-          <pre style={{ whiteSpace: 'pre-wrap', marginTop: '15px' }}>{analysis}</pre>
+          <pre style={{ whiteSpace: 'pre-wrap', marginTop: '15px' }} className='analyse'>{analysis}</pre>
           <button className="btn-primary" onClick={resetAnalysis} style={{ marginTop: '15px' }}>
             Nouvelle analyse
           </button>
